@@ -291,7 +291,7 @@
   });
 
   /* ---------- لينك المنيو والـQR ---------- */
-  function menuURL(){ return new URL('index.html', location.href).href; }
+  function menuURL(){ return new URL('.', location.href).href; }
   function drawQR(text){
     var box = $('#qr'); box.innerHTML = '';
     try{
