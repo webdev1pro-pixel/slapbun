@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E3">
+<title>منيو SLAP BUN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E3; --cream2:#FFFBF2; --red:#A83A2B; --red-d:#8C2E22;
+    --ink:#241C17; --muted:#7A6A5D; --line:#E4D9C4; --radius:18px;
+    --shadow:0 6px 18px rgba(120,80,50,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:18px 0 6px;text-align:center;position:relative;overflow:hidden}
+  .brandmark{font-family:'Fraunces',Georgia,serif;font-weight:700;color:var(--red);font-size:38px;line-height:1;letter-spacing:-.5px}
+  .brandsub{font-size:10px;letter-spacing:.32em;color:var(--red);opacity:.85;margin-top:8px;font-weight:700}
+  .tagline{margin:14px auto 0;max-width:330px;font-size:14px;line-height:1.75;color:var(--muted)}
+  .spark{position:absolute;color:var(--red);opacity:.9}
+  .spark.s1{top:22px;right:22px}
+  .spark.s2{top:64px;left:18px;transform:scale(.7)}
+  .spark.s3{bottom:8px;left:40%;transform:scale(.55);opacity:.55}
+  .cover{margin:18px 0 0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/10;background:#e8dfcd}
+  .cover img{width:100%;height:100%;object-fit:cover}
+  .pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+  .pill{font-size:11.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(168,58,43,.08);color:var(--red-d);border:1px solid rgba(168,58,43,.18)}
+
+  /* ---------- category nav ---------- */
+  .navwrap{position:sticky;top:0;z-index:30;background:linear-gradient(to bottom,var(--cream) 72%,rgba(247,241,227,0))}
+  .nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--cream2);color:var(--ink);cursor:pointer;transition:.15s}
+  .chip[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff}
+
+  /* ---------- sections ---------- */
+  section.cat{padding:18px 0 4px;scroll-margin-top:66px}
+  .cathead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+  .cathead h2{font-size:21px;font-weight:900;margin:0;letter-spacing:-.2px}
+  .cathead .en{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:13px;color:var(--red);opacity:.8}
+
+  .item{display:flex;gap:12px;align-items:center;background:var(--cream2);border:1px solid var(--line);border-radius:var(--radius);padding:10px;margin-bottom:10px}
+  .thumb{width:76px;height:76px;border-radius:14px;overflow:hidden;flex:0 0 auto;background:#EFE6D4;display:grid;place-items:center}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb svg{width:34px;height:34px;color:var(--red);opacity:.5}
+  .body{flex:1 1 auto;min-width:0}
+  .nm{font-size:14.5px;font-weight:700;line-height:1.35}
+  .en2{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em;direction:ltr;text-align:right}
+  .ds{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .side{flex:0 0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .price{font-size:13.5px;font-weight:900;color:var(--red-d);white-space:nowrap}
+  .price small{font-size:10px;font-weight:700;opacity:.75}
+  .add{width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit;box-shadow:0 3px 8px rgba(168,58,43,.28)}
+  .add:active{transform:scale(.94)}
+  .item.sold{opacity:.55}
+  .item.sold .add{background:#c9bba9;box-shadow:none;cursor:not-allowed}
+  .soldtag{font-size:10px;font-weight:800;color:var(--red-d)}
+
+  /* ---------- how to order ---------- */
+  .howto{margin:26px 0 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .howto h3{margin:0 0 10px;font-size:15px;font-weight:900}
+  .howto ul{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:2;color:#4b3d33}
+  .foot{text-align:center;font-size:10.5px;color:var(--muted);padding:22px 0 8px;line-height:1.9}
+  .foot b{color:var(--red)}
+
+  /* ---------- cart ---------- */
+  .cartbar{position:fixed;inset-inline:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--cream) 60%,rgba(247,241,227,.0));transform:translateY(130%);transition:transform .22s ease}
+  .cartbar.on{transform:none}
+  .cartbtn{width:100%;max-width:608px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--red);color:#fff;border:0;border-radius:16px;padding:14px 18px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 22px rgba(168,58,43,.34)}
+  .cartbtn .n{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 9px;font-size:12.5px}
+  .sheet{position:fixed;inset:0;z-index:50;display:none}
+  .sheet.on{display:block}
+  .scrim{position:absolute;inset:0;background:rgba(36,28,23,.45)}
+  .panel{position:absolute;inset-inline:0;bottom:0;background:var(--cream);border-radius:24px 24px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .22s ease}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .panel h3{margin:6px 0 12px;font-size:17px;font-weight:900}
+  .line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .line .t{flex:1 1 auto;min-width:0}
+  .line .t b{display:block;font-weight:700}
+  .line .t span{font-size:11px;color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:var(--red);cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-size:15px;font-weight:900;margin:14px 0 4px}
+  .order{display:block;text-align:center;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:900;font-size:14.5px;margin-top:12px}
+  .order.wa{background:#1f7a4d}
+  .hint{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.7}
+  .ghost{display:block;width:100%;margin-top:10px;background:none;border:0;font-family:inherit;font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:40px 0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="spark s1" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+    <svg class="spark s2" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+    <svg class="spark s3" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.2 9.8L24 12l-9.8 2.2L12 24l-2.2-9.8L0 12l9.8-2.2z"/></svg>
+    <div class="brandmark" id="brand">slapbun</div>
+    <div class="brandsub">ARTISANAL BAKERY</div>
+    <p class="tagline" id="tagline">مخبوزات وحلويات طازة، أوردر مسبق ٢٤–٤٨ ساعة</p>
+    <div class="cover" id="cover"></div>
+    <div class="pills" id="pills"></div>
+  </header>
+</div>
+
+<div class="navwrap">
+  <div class="nav wrap" id="nav"></div>
+</div>
+
+<main class="wrap" id="menu"></main>
+
+<div class="wrap">
+  <div class="howto">
+    <h3>إزاي تطلب؟</h3>
+    <ul>
+      <li>الأوردر مسبق ٢٤–٤٨ ساعة قبل الاستلام.</li>
+      <li>الطلب من إنستجرام أو واتساب، والاستلام أو التوصيل بيتحدد مع الأوردر.</li>
+      <li>الدفع InstaPay.</li>
+      <li>أوردرات خاصة ووركشوبس وبوكسات هدايا: كلّمنا في الرسائل.</li>
+    </ul>
+  </div>
+  <div class="foot">
+    <b>نموذج منيو إلكتروني</b> — بيانات الأصناف والأسعار من منيو SLAP BUN المعلن.<br>
+    مبني بواسطة Web Dev · تصميم وتطوير مواقع
+  </div>
+</div>
+
+<div class="cartbar" id="cartbar">
+  <button class="cartbtn" id="cartbtn" type="button">
+    <span>اعرض السلة <span class="n" id="cartn">0</span></span>
+    <span id="carttotal">0 ج.م</span>
+  </button>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <h3>الأوردر</h3>
+    <div id="lines"></div>
+    <div class="total"><span>الإجمالي</span><span id="total2">0 ج.م</span></div>
+    <a class="order" id="orderbtn" href="#">اطلب على إنستجرام</a>
+    <div class="hint" id="orderhint">هنفتح لك رسالة جاهزة فيها الأوردر</div>
+    <button class="ghost" data-close type="button">كمّل في المنيو</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script>
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var CUR = "ج.م";
+  var D = null;              // البيانات الحالية
+  var cart = {};             // id -> qty
+
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M3 19h18"/><path d="M9 9V6M15 9V6"/></svg>';
+
+  function money(n){ return Number(n).toLocaleString('en-US') + ' ' + CUR; }
+
+  /* ---------- تحميل بيانات المنيو ---------- */
+
+  /* ---------- render ---------- */
+  function render(){
+    var shop = D.shop || {};
+    if(shop.latin) $('#brand').textContent = shop.latin;
+    if(shop.tagline) $('#tagline').textContent = shop.tagline;
+    CUR = shop.currency || 'ج.م';
+
+    var hero = D.items.filter(function(i){return i.img && !i.sold})[0] || D.items[0];
+    $('#cover').innerHTML = hero && hero.img
+      ? '<img src="'+hero.img+'" alt="'+hero.ar+'">'
+      : '<div style="display:grid;place-items:center;height:100%;color:var(--red);font-family:Fraunces,serif;font-size:26px">slapbun</div>';
+
+    $('#pills').innerHTML = ['أوردر مسبق ٢٤–٤٨ ساعة', shop.pay || 'الدفع InstaPay', (shop.ig?('<span dir="ltr">@'+shop.ig+'</span>'):'إنستجرام')]
+      .map(function(t){return '<span class="pill">'+t+'</span>'}).join('');
+
+    $('#nav').innerHTML = D.cats.map(function(c,i){
+      return '<button class="chip" data-cat="'+c.id+'" aria-current="'+(i===0)+'" type="button">'+c.ar+'</button>';
+    }).join('');
+
+    $('#menu').innerHTML = D.cats.map(function(c){
+      var items = D.items.filter(function(i){return i.cat===c.id});
+      if(!items.length) return '';
+      return '<section class="cat" id="cat-'+c.id+'">'+
+        '<div class="cathead"><h2>'+c.ar+'</h2><span class="en">'+c.en+'</span></div>'+
+        items.map(function(i){
+          var thumb = i.img ? '<img src="'+i.img+'" alt="'+i.ar+'" loading="lazy">' : ICON;
+          return '<article class="item'+(i.sold?' sold':'')+'">'+
+            '<div class="thumb">'+thumb+'</div>'+
+            '<div class="body">'+
+              '<div class="nm">'+i.ar+'</div>'+
+              '<div class="en2">'+i.en+'</div>'+
+              (i.desc?'<div class="ds">'+i.desc+'</div>':'')+
+            '</div>'+
+            '<div class="side">'+
+              '<div class="price">'+Number(i.price).toLocaleString('en-US')+' <small>ج.م</small></div>'+
+              (i.sold
+                ? '<span class="soldtag">خلص</span>'
+                : '<button class="add" data-add="'+i.id+'" type="button" aria-label="أضف '+i.ar+'">+</button>')+
+            '</div>'+
+          '</article>';
+        }).join('')+
+      '</section>';
+    }).join('');
+  }
+
+  /* ---------- cart ---------- */
+  function itemById(id){ return D.items.filter(function(i){return i.id===id})[0]; }
+  function cartCount(){ var n=0; for(var k in cart) n+=cart[k]; return n; }
+  function cartTotal(){ var t=0; for(var k in cart){ var it=itemById(k); if(it) t+=it.price*cart[k]; } return t; }
+
+  function paint(){
+    var n = cartCount();
+    $('#cartn').textContent = n;
+    $('#carttotal').textContent = money(cartTotal());
+    $('#cartbar').classList.toggle('on', n>0);
+    var rows = Object.keys(cart).map(function(k){
+      var it = itemById(k); if(!it) return '';
+      return '<div class="line"><div class="t"><b>'+it.ar+'</b><span>'+money(it.price)+'</span></div>'+
+        '<div class="qty"><button data-dec="'+k+'" type="button">−</button><b>'+cart[k]+'</b><button data-inc="'+k+'" type="button">+</button></div></div>';
+    }).join('');
+    $('#lines').innerHTML = rows || '<div class="empty">السلة فاضية</div>';
+    $('#total2').textContent = money(cartTotal());
+    var shop = D.shop || {};
+    var txt = 'أوردر من منيو ' + (shop.name||'SLAP BUN') + ':\n' +
+      Object.keys(cart).map(function(k){ var it=itemById(k); return '• '+it.ar+' × '+cart[k]+' — '+money(it.price*cart[k]); }).join('\n') +
+      '\nالإجمالي: ' + money(cartTotal());
+    var btn = $('#orderbtn');
+    if(shop.wa && String(shop.wa).replace(/\D/g,'').length >= 8){
+      btn.className = 'order wa';
+      btn.textContent = 'أرسل الأوردر على واتساب';
+      btn.href = 'https://wa.me/' + String(shop.wa).replace(/\D/g,'') + '?text=' + encodeURIComponent(txt);
+      $('#orderhint').textContent = 'هيفتح واتساب برسالة فيها الأوردر جاهزة';
+    }else{
+      btn.className = 'order';
+      btn.textContent = 'اطلب على إنستجرام';
+      btn.href = 'https://ig.me/m/' + (shop.ig||'slapbun.eg');
+      $('#orderhint').textContent = 'هيفتح رسالة DM على إنستجرام — انسخ الأوردر وابعته';
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-add],[data-inc],[data-dec],[data-close],[data-cat]');
+    if(!t) return;
+    if(t.hasAttribute('data-add')){
+      var id = t.getAttribute('data-add');
+      cart[id] = (cart[id]||0)+1;
+      paint();
+      if(navigator.vibrate) navigator.vibrate(8);
+    }else if(t.hasAttribute('data-inc')){
+      cart[t.getAttribute('data-inc')]++; paint();
+    }else if(t.hasAttribute('data-dec')){
+      var k = t.getAttribute('data-dec');
+      cart[k]--; if(cart[k]<=0) delete cart[k]; paint();
+    }else if(t.hasAttribute('data-close')){
+      $('#sheet').classList.remove('on');
+    }else if(t.hasAttribute('data-cat')){
+      var el = document.getElementById('cat-'+t.getAttribute('data-cat'));
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+
+  $('#cartbtn').addEventListener('click', function(){ paint(); $('#sheet').classList.add('on'); });
+
+  /* ---------- scroll spy ---------- */
+  function spy(){
+    var chips = [].slice.call(document.querySelectorAll('.chip'));
+    var secs = [].slice.call(document.querySelectorAll('section.cat'));
+    function onScroll(){
+      var y = window.scrollY + 110, cur = secs[0] && secs[0].id;
+      secs.forEach(function(s){ if(s.offsetTop <= y) cur = s.id; });
+      chips.forEach(function(c){ c.setAttribute('aria-current', ('cat-'+c.getAttribute('data-cat'))===cur); });
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+  }
+
+  /* ---------- boot ---------- */
+  async function boot(){
+    try{ D = await window.MenuStore.loadMenu(); }catch(e){ D = null; }
+    if(!D || !D.items || !D.items.length) D = window.MENU_DEFAULT;
+    render(); paint(); spy();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
