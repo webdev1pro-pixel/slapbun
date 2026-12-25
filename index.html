@@ -70,7 +70,7 @@
   .iconbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.15s}
   .iconbtn:active{transform:scale(.95)}
   .iconbtn svg{width:17px;height:17px}
-  .nav{display:flex;gap:7px;overflow-x:auto;padding:2px 18px 11px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:680px;margin:0 auto}
+  .nav{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:10px 18px 13px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:680px;margin:0 auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)}
   .nav::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;font-size:12.5px;font-weight:800;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);cursor:pointer;transition:.16s;white-space:nowrap}
   .chip[aria-current="true"]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 12px rgba(168,58,43,.24)}
@@ -91,7 +91,7 @@
   .meta span{display:block;font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:600}
 
   /* ---------- sections ---------- */
-  section.cat{padding:26px 0 2px;scroll-margin-top:112px}
+  section.cat{padding:26px 0 2px;scroll-margin-top:130px}
   .sechead{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
   .sechead h2{font-size:20px;font-weight:900;margin:0;letter-spacing:-.3px}
   .sechead .en{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:13px;color:var(--red);opacity:.9}
