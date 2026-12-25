@@ -59,9 +59,31 @@
   .toast div{background:#241C17;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(10px);transition:.2s}
   .toast div.on{opacity:1;transform:none}
   @media(max-width:430px){.pub{grid-template-columns:1fr}.qrbox{margin:0 auto}}
+
+  /* ---------- gate ---------- */
+  body.locked > *:not(#gate){display:none!important}
+  #gate{position:fixed;inset:0;z-index:100;background:var(--cream);display:none;place-items:center;padding:24px}
+  body.locked #gate{display:grid}
+  .gatebox{width:100%;max-width:340px;background:var(--cream2);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 30px rgba(120,80,50,.14);text-align:center}
+  .glogo{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:700;color:var(--red);font-size:26px;line-height:1}
+  .gsub{font-size:12px;font-weight:800;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+  .gatebox label{display:block;text-align:right;margin:18px 0 6px}
+  .gatebox button{width:100%;margin-top:12px}
+  .gerr{font-size:11.5px;color:#b3261e;font-weight:700;margin-top:10px;min-height:16px}
 </style>
 </head>
-<body>
+<body class="locked">
+
+<div id="gate">
+  <div class="gatebox">
+    <div class="glogo">slapbun</div>
+    <div class="gsub">لوحة التحكم</div>
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="••••••••">
+    <button class="btn red" id="enter" type="button">دخول</button>
+    <div class="gerr" id="gerr"></div>
+  </div>
+</div>
 
 <header class="top"><div class="wrap topin">
   <div class="ttl">لوحة التحكم<span id="shopname">SLAP BUN</span></div>
@@ -125,6 +147,31 @@
 <script>
 (function(){
   var $ = function(s){return document.querySelector(s)};
+
+  /* ---------- بوابة كلمة السر ---------- */
+  var SALT = 'slapbun::admin::v1::';
+  var HASH = '7dba154206da386807fc976d46902139b9275c61a5ddd3a0a90ec460cd7980f4';
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
+  async function sha256(txt){
+    if(!(window.crypto && crypto.subtle)) throw new Error('no crypto');
+    return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)));
+  }
+  function unlock(){ document.body.classList.remove('locked'); try{ sessionStorage.setItem('sb.admin.ok','1'); }catch(e){} }
+  async function tryEnter(){
+    var v = $('#pw').value || '';
+    if(!v){ $('#gerr').textContent = 'اكتب كلمة السر'; return; }
+    try{
+      var h = await sha256(SALT + v);
+      if(h === HASH){ $('#gerr').textContent=''; unlock(); }
+      else { $('#gerr').textContent = 'كلمة السر غلط'; $('#pw').value=''; $('#pw').focus(); }
+    }catch(e){ $('#gerr').textContent = 'المتصفح مش بيدعم التحقق — افتح الصفحة على https'; }
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var e = $('#enter'); if(e) e.addEventListener('click', tryEnter);
+    var i = $('#pw'); if(i) i.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') tryEnter(); });
+  });
+  try{ if(sessionStorage.getItem('sb.admin.ok') === '1') unlock(); }catch(e){}
+
   var KEY = 'slapbun.menu.cache.v1';
   var D = null, editing = null, saveTimer = null;
 
